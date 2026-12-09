@@ -51,7 +51,7 @@
 <div class="band"><h2>Thẻ (cards)</h2></div>
 <div class="cards">
 <div class="card"><h3>Thẻ thường</h3><p>Nội dung ngắn, hai đến ba dòng.</p><p class="tag">Nhãn phụ (.tag)</p></div>
-<div class="card hl"><h3 style="color:#fff">Thẻ nhấn (.hl)</h3><p>Nền đỏ, dùng cho lựa chọn chính.</p><p class="tag">→ Lựa chọn của em</p></div>
+<div class="card hl"><h3>Thẻ nhấn (.hl)</h3><p>Nền hồng nhạt, viền đỏ, dùng cho lựa chọn chính.</p><p class="tag">→ Lựa chọn của em</p></div>
 <div class="card"><p class="num">42%</p><p>Thẻ số liệu: dùng .num cho con số lớn.</p></div>
 </div>
 <div class="callout"><p>Có thể thay .cards bằng .grid2 (lưới 2 cột) hoặc .grid3 (lưới 3 cột).</p></div>
@@ -192,25 +192,38 @@
 
 <section>
 <div class="band"><h2>Sơ đồ cây: từ tổng quan đến lựa chọn</h2></div>
-<svg width="1620" height="700" viewBox="0 0 1620 700" font-family="'Latin Modern Sans','Segoe UI',Arial,sans-serif">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B7280"/></marker></defs>
-<rect x="470" y="10" width="680" height="90" rx="14" fill="#F3F4F6"/>
-<text x="810" y="68" font-size="40" font-weight="700" fill="#1F2937" text-anchor="middle">Chủ đề lớn</text>
-<g stroke="#9CA3AF" stroke-width="3" fill="none"><path d="M810 100 L285 220"/><path d="M810 100 L635 220"/><path d="M810 100 L985 220"/><path d="M810 100 L1335 220"/></g>
-<g font-size="32" font-weight="700" text-anchor="middle">
-<rect x="160" y="220" width="250" height="100" rx="14" fill="#fff" stroke="#CBD2DA" stroke-width="3"/><text x="285" y="281" fill="#CE1628">Hướng 1</text>
-<rect x="510" y="220" width="250" height="100" rx="14" fill="#CE1628"/><text x="635" y="281" fill="#fff">Hướng 2</text>
-<rect x="860" y="220" width="250" height="100" rx="14" fill="#fff" stroke="#CBD2DA" stroke-width="3"/><text x="985" y="281" fill="#CE1628">Hướng 3</text>
-<rect x="1210" y="220" width="250" height="100" rx="14" fill="#fff" stroke="#CBD2DA" stroke-width="3"/><text x="1335" y="281" fill="#CE1628">Hướng 4</text>
-</g>
-<path d="M635 320 L635 452" stroke="#CE1628" stroke-width="5" marker-end="url(#ah)"/>
-<text x="657" y="395" font-size="26" fill="#475569">hướng được chọn</text>
-<rect x="160" y="465" width="1300" height="170" rx="16" fill="#CE1628"/>
-<text x="200" y="512" font-size="24" fill="#F0B9BE" font-weight="700" letter-spacing="2">ĐỀ TÀI / BÀI BÁO TƯƠNG ỨNG</text>
-<text x="200" y="568" font-size="44" fill="#fff" font-weight="700">Tên đề tài</text>
-<text x="200" y="613" font-size="27" fill="#fff" font-style="italic">Mô tả ngắn hoặc tên tiếng Anh</text>
+<svg width="1620" height="680" viewBox="0 0 1620 680" font-family="'Latin Modern Sans','Segoe UI',Arial,sans-serif">
+<defs><marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#CE1628"/></marker></defs>
+<rect x="560" y="0" width="500" height="96" rx="14" fill="#F3F4F6" stroke="#CBD2DA" stroke-width="2"/>
+<text x="810" y="60" font-size="40" font-weight="700" fill="#0F2240" text-anchor="middle">Chủ đề lớn</text>
+<path d="M810 96V150M205 150H1414M205 150V200M608 150V200M1011 150V200M1414 150V200" stroke="#CBD2DA" stroke-width="3" fill="none"/>
+<path d="M810 96V150H608V200" stroke="#CE1628" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<rect x="20" y="200" width="370" height="160" rx="16" fill="#fff" stroke="#CBD2DA" stroke-width="2"/>
+<text x="205" y="262" font-size="36" font-weight="700" fill="#0F2240" text-anchor="middle">Hướng 1</text>
+<text x="205" y="304" font-size="26" fill="#475569" text-anchor="middle">Mô tả ngắn về</text>
+<text x="205" y="336" font-size="26" fill="#475569" text-anchor="middle">hướng thứ nhất</text>
+<rect x="423" y="200" width="370" height="160" rx="16" fill="#FCEDEE" stroke="#CE1628" stroke-width="4"/>
+<text x="608" y="262" font-size="36" font-weight="700" fill="#CE1628" text-anchor="middle">Hướng 2</text>
+<text x="608" y="304" font-size="26" fill="#475569" text-anchor="middle">Mô tả ngắn về</text>
+<text x="608" y="336" font-size="26" fill="#475569" text-anchor="middle">hướng được chọn</text>
+<rect x="826" y="200" width="370" height="160" rx="16" fill="#fff" stroke="#CBD2DA" stroke-width="2"/>
+<text x="1011" y="262" font-size="36" font-weight="700" fill="#0F2240" text-anchor="middle">Hướng 3</text>
+<text x="1011" y="304" font-size="26" fill="#475569" text-anchor="middle">Mô tả ngắn về</text>
+<text x="1011" y="336" font-size="26" fill="#475569" text-anchor="middle">hướng thứ ba</text>
+<rect x="1229" y="200" width="370" height="160" rx="16" fill="#fff" stroke="#CBD2DA" stroke-width="2"/>
+<text x="1414" y="262" font-size="36" font-weight="700" fill="#0F2240" text-anchor="middle">Hướng 4</text>
+<text x="1414" y="304" font-size="26" fill="#475569" text-anchor="middle">Mô tả ngắn về</text>
+<text x="1414" y="336" font-size="26" fill="#475569" text-anchor="middle">hướng thứ tư</text>
+<rect x="513" y="182" width="190" height="36" rx="18" fill="#CE1628"/>
+<text x="608" y="207" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="2">ĐƯỢC CHỌN</text>
+<path d="M608 360V452" stroke="#CE1628" stroke-width="5" marker-end="url(#ahr)"/>
+<rect x="20" y="470" width="1580" height="190" rx="16" fill="#fff" stroke="#CBD2DA" stroke-width="2"/>
+<rect x="20" y="470" width="14" height="190" rx="7" fill="#CE1628"/>
+<text x="76" y="522" font-size="24" font-weight="700" fill="#CE1628" letter-spacing="3">ĐỀ TÀI / BÀI BÁO TƯƠNG ỨNG</text>
+<text x="76" y="584" font-size="48" font-weight="700" fill="#0F2240">Tên đề tài</text>
+<text x="76" y="630" font-size="28" font-style="italic" fill="#64748B">Mô tả ngắn hoặc tên tiếng Anh của bài báo</text>
 </svg>
-<aside>Sơ đồ vẽ bằng SVG, đơn vị là px của slide. Sửa toạ độ, chữ trong các thẻ rect và text.</aside>
+<aside>Sơ đồ vẽ bằng SVG, đơn vị là px của slide. Nhánh được chọn: nền hồng, viền đỏ, nhãn ĐƯỢC CHỌN; đường đi từ gốc xuống ô kết quả tô đỏ. Sửa chữ trong các thẻ text.</aside>
 </section>
 
 <section>
