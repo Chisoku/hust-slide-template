@@ -61,7 +61,7 @@
 <section>
 <div class="band"><h2>Hình bên trái, chữ bên phải</h2></div>
 <div class="split">
-<svg width="960" height="420" viewBox="0 0 960 420"><rect x="2" y="2" width="956" height="416" rx="16" fill="#F3F4F6" stroke="#CBD2DA" stroke-width="3" stroke-dasharray="12 10"/><text x="480" y="220" font-size="36" fill="#6B7280" text-anchor="middle" font-family="'Source Sans 3',sans-serif">Thay bằng &lt;img class="fig" src="img/hinh.png"&gt;</text></svg>
+<svg width="960" height="420" viewBox="0 0 960 420"><rect x="2" y="2" width="956" height="416" rx="16" fill="#F3F4F6" stroke="#CBD2DA" stroke-width="3" stroke-dasharray="12 10"/><text x="480" y="220" font-size="36" fill="#6B7280" text-anchor="middle" font-family="'Latin Modern Sans',sans-serif">Thay bằng &lt;img class="fig" src="img/hinh.png"&gt;</text></svg>
 <div class="col">
 <p class="body"><b>Trái</b>: hình minh hoạ hoặc biểu đồ.</p>
 <p class="body"><b>Phải</b>: hai đến ba câu giải thích.</p>
@@ -100,8 +100,99 @@
 </section>
 
 <section>
+<div class="band"><h2>Gạch đầu dòng và nhãn</h2></div>
+<ul class="bullets">
+<li>Ý chính thứ nhất, viết gọn trong một dòng <span class="chip">Mới</span></li>
+<li>Ý chính thứ hai, có <b>chữ đậm</b> để nhấn
+<ul><li>Ý con: số liệu hoặc ví dụ minh hoạ</li><li>Ý con thứ hai</li></ul></li>
+<li>Ý chính thứ ba <span class="chip gold">Lưu ý</span> <span class="chip gray">Tuỳ chọn</span> <span class="chip ghost">Chưa làm</span></li>
+</ul>
+<aside>Danh sách: ul.bullets, lồng ul bên trong cho ý con. Nhãn: span.chip, thêm .gray, .gold hoặc .ghost để đổi kiểu.</aside>
+</section>
+
+<section>
+<div class="band"><h2>Khối định nghĩa, lưu ý, ví dụ</h2></div>
+<div class="block"><p class="bh">Định nghĩa</p><div class="bb"><p>Lọc cộng tác là phương pháp gợi ý dựa trên hành vi của những người dùng có sở thích tương tự.</p></div></div>
+<div class="block alert"><p class="bh">Lưu ý</p><div class="bb"><p>Mô hình cần đủ dữ liệu tương tác; người dùng mới chưa có lịch sử sẽ khó gợi ý.</p></div></div>
+<div class="block example"><p class="bh">Ví dụ</p><div class="bb"><p>Người xem phim A và B thường cũng xem phim C, nên gợi ý C cho người vừa xem A và B.</p></div></div>
+<aside>Ba kiểu khối giống block, alertblock, exampleblock của Beamer: div.block, div.block.alert, div.block.example.</aside>
+</section>
+
+<section>
+<div class="band"><h2>So sánh ưu và nhược điểm</h2></div>
+<div class="grid2">
+<div class="card"><h3>Ưu điểm</h3><ul class="ok">
+<li>Đơn giản, dễ cài đặt</li>
+<li>Không cần đặc trưng của item</li>
+<li>Kết quả tốt khi đủ dữ liệu</li>
+</ul></div>
+<div class="card"><h3>Nhược điểm</h3><ul class="no">
+<li>Khó với người dùng, item mới</li>
+<li>Dữ liệu thưa</li>
+<li>Tốn bộ nhớ khi nhiều người dùng</li>
+</ul></div>
+</div>
+<div class="callout"><p>Kết luận: phù hợp khi đã có nhiều dữ liệu tương tác.</p></div>
+<aside>Hai thẻ trong .grid2; danh sách ul.ok đánh dấu ✓, ul.no đánh dấu ✗.</aside>
+</section>
+
+<section>
+<div class="band"><h2>Công thức</h2></div>
+<p class="lead">Hàm mất mát InfoNCE:</p>
+<div class="formula">$$\mathcal{L} = -\sum_{(u,i)} \log \frac{\exp\big(s(u,i)/\tau\big)}{\sum_{j \in \mathcal{N}_u} \exp\big(s(u,j)/\tau\big)}$$</div>
+<ul class="bullets">
+<li>\(s(u,i)\): độ tương đồng giữa người dùng \(u\) và item \(i\)</li>
+<li>\(\tau\): nhiệt độ, ví dụ \(\tau = 0.15\)</li>
+</ul>
+<aside>Công thức viết theo cú pháp LaTeX: $$...$$ cho công thức riêng dòng (đặt trong div.formula), \(...\) cho công thức trong dòng. build.py tự nạp KaTeX khi thấy công thức, lúc build cần mạng.</aside>
+</section>
+
+<section>
+<div class="band"><h2>Mã nguồn</h2></div>
+<pre class="code"><span class="k">def</span> recall_at_k(ranked, relevant, k=<span class="s">20</span>):
+    <span class="c"># tỉ lệ item đúng nằm trong top-k</span>
+    hits = len(set(ranked[:k]) &amp; set(relevant))
+    <span class="k">return</span> hits / len(relevant)</pre>
+<p class="small">Tô màu bằng span: .k từ khoá, .s chuỗi / số, .c chú thích. Trong dòng dùng &lt;code&gt;: <code>recall_at_k(ranked, relevant)</code>.</p>
+<aside>Khối mã: pre.code. Nhớ viết &amp;amp; thay cho &amp;, &amp;lt; thay cho &lt;.</aside>
+</section>
+
+<section>
+<div class="band"><h2>Biểu đồ cột</h2></div>
+<div class="bars">
+<div class="bar"><p class="bl">MF</p><div class="bt"><div class="bf" style="width:47%"></div></div><p class="bv">0.057</p></div>
+<div class="bar"><p class="bl">LightGCN</p><div class="bt"><div class="bf" style="width:70%"></div></div><p class="bv">0.085</p></div>
+<div class="bar"><p class="bl">XSimGCL</p><div class="bt"><div class="bf" style="width:87%"></div></div><p class="bv">0.106</p></div>
+<div class="bar hl"><p class="bl">Đề xuất</p><div class="bt"><div class="bf" style="width:100%"></div></div><p class="bv">0.122</p></div>
+</div>
+<p class="small">Recall@20 (cao hơn là tốt hơn). Độ dài cột đặt bằng style="width:..%".</p>
+<aside>Biểu đồ cột ngang không cần thư viện: .bars > .bar > .bl (nhãn), .bt > .bf (cột), .bv (giá trị). Hàng .hl tô đỏ.</aside>
+</section>
+
+<section>
+<div class="band"><h2>Trích dẫn</h2></div>
+<div class="quote">
+<p class="qt">“Đoạn trích nguyên văn từ bài báo hoặc sách, giữ ngắn trong hai đến ba dòng để người nghe kịp đọc.”</p>
+<p class="qs">— Tác giả, “Tên bài báo”, Hội nghị, Năm, tr. 5</p>
+</div>
+<div class="callout"><p>Nhận xét của em về đoạn trích.</p></div>
+<aside>div.quote > p.qt (lời trích) + p.qs (nguồn).</aside>
+</section>
+
+<section>
+<div class="band"><h2>Tài liệu tham khảo</h2></div>
+<ol class="refs">
+<li>Tác giả A, Tác giả B. “Tên bài báo thứ nhất”. <i>Tên hội nghị</i>, 2025.</li>
+<li>Tác giả C. “Tên bài báo thứ hai”. <i>Tên tạp chí</i>, 12(3): 45–67, 2024.</li>
+<li>Tác giả D. <i>Tên sách</i>. Nhà xuất bản, 2020.</li>
+<li>Bài giảng học phần, Đại học Bách khoa Hà Nội, 2026.</li>
+</ol>
+<aside>Danh sách tài liệu: ol.refs, tự đánh số.</aside>
+</section>
+
+<section>
 <div class="band"><h2>Sơ đồ cây: từ tổng quan đến lựa chọn</h2></div>
-<svg width="1620" height="700" viewBox="0 0 1620 700" font-family="'Source Sans 3','Segoe UI',Arial,sans-serif">
+<svg width="1620" height="700" viewBox="0 0 1620 700" font-family="'Latin Modern Sans','Segoe UI',Arial,sans-serif">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B7280"/></marker></defs>
 <rect x="470" y="10" width="680" height="90" rx="14" fill="#F3F4F6"/>
 <text x="810" y="68" font-size="40" font-weight="700" fill="#1F2937" text-anchor="middle">Chủ đề lớn</text>

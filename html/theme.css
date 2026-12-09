@@ -1,4 +1,8 @@
-section{position:relative;background:#FFFFFF;color:#1F2937;font-family:'Source Sans 3','Segoe UI',Arial,sans-serif;padding:200px 150px 100px;display:flex;flex-direction:column;gap:36px;box-sizing:border-box}
+@font-face{font-family:'Latin Modern Sans';src:url(fonts/lmsans10-regular.otf) format('opentype');font-weight:400;font-style:normal}
+@font-face{font-family:'Latin Modern Sans';src:url(fonts/lmsans10-bold.otf) format('opentype');font-weight:700;font-style:normal}
+@font-face{font-family:'Latin Modern Sans';src:url(fonts/lmsans10-oblique.otf) format('opentype');font-weight:400;font-style:italic}
+@font-face{font-family:'Latin Modern Sans';src:url(fonts/lmsans10-boldoblique.otf) format('opentype');font-weight:700;font-style:italic}
+section{position:relative;background:#FFFFFF;color:#1F2937;font-family:'Latin Modern Sans','Segoe UI',Arial,sans-serif;padding:200px 150px 100px;display:flex;flex-direction:column;gap:36px;box-sizing:border-box}
 section p,section h1,section h2,section h3{margin:0}
 .band{position:absolute;left:0;top:0;width:1920px;height:134px;background:#CE1628;border-bottom:7px solid #F3C108;border-right:25px solid #A10F1F;display:flex;align-items:center;padding:0 59px;box-sizing:border-box}
 .band h2{font-size:52px;font-weight:700;color:#FFFFFF}
@@ -105,3 +109,66 @@ aside{display:none}
 .grid3 .card{padding:30px 32px;gap:12px}
 .grid3 .card h3{font-size:36px}
 .grid3 .card p{font-size:28px}
+
+/* ===== Phần tử bổ sung ===== */
+@font-face{font-family:'Latin Modern Mono';src:url(fonts/lmmono10-regular.otf) format('opentype')}
+
+/* gạch đầu dòng nhiều cấp */
+.bullets{margin:0;padding-left:48px;display:flex;flex-direction:column;gap:22px}
+.bullets li{font-size:36px;line-height:1.35}
+.bullets li::marker{color:#CE1628}
+.bullets ul{margin:12px 0 0;padding-left:44px;display:flex;flex-direction:column;gap:10px}
+.bullets ul li{font-size:30px;color:#475569}
+
+/* nhãn nhỏ trong dòng */
+.chip{display:inline-block;background:#CE1628;color:#fff;font-size:24px;font-weight:700;padding:4px 18px;border-radius:999px;vertical-align:middle}
+.chip.gray{background:#E5E7EB;color:#334155}
+.chip.gold{background:#F3C108;color:#0F2240}
+.chip.ghost{background:none;border:2px dashed #94A3B8;color:#475569}
+
+/* khối kiểu Beamer: block / alert / example */
+.block{border:2px solid #CE1628;border-radius:12px;overflow:hidden}
+.block .bh{background:#CE1628;color:#fff;font-size:30px;font-weight:700;padding:10px 28px}
+.block .bb{background:#FCEDEE;padding:18px 28px}
+.block .bb p{font-size:30px;line-height:1.4}
+.block.alert{border-color:#F3C108}
+.block.alert .bh{background:#F3C108;color:#0F2240}
+.block.alert .bb{background:#FEF9E7}
+.block.example{border-color:#15803D}
+.block.example .bh{background:#15803D}
+.block.example .bb{background:#ECFDF3}
+
+/* so sánh: danh sách ✓ / ✗ */
+ul.ok li::marker{content:"✓  ";color:#15803D;font-weight:700}
+ul.no li::marker{content:"✗  ";color:#CE1628;font-weight:700}
+
+/* công thức (KaTeX tự nạp khi slide có $$...$$ hoặc \(...\)) */
+.formula{align-self:center;background:#F3F4F6;border-radius:12px;padding:20px 64px;font-size:44px}
+.katex{font-size:1em}
+
+/* mã nguồn */
+pre.code{margin:0;background:#1E293B;color:#E2E8F0;border-radius:12px;padding:28px 40px;font-family:'Latin Modern Mono',Consolas,monospace;font-size:30px;line-height:1.45;white-space:pre}
+pre.code .k{color:#FCA5A5;font-weight:700}
+pre.code .s{color:#FDE68A}
+pre.code .c{color:#94A3B8;font-style:italic}
+code{font-family:'Latin Modern Mono',Consolas,monospace}
+
+/* biểu đồ cột ngang */
+.bars{display:flex;flex-direction:column;gap:22px}
+.bar{display:flex;align-items:center;gap:24px}
+.bar .bl{width:340px;flex:none;font-size:30px;text-align:right}
+.bar .bt{flex:1;height:52px;background:#F1F1F1;border-radius:6px}
+.bar .bf{height:100%;background:#CBD2DA;border-radius:6px}
+.bar .bv{width:150px;flex:none;font-size:32px;font-weight:700}
+.bar.hl .bf{background:#CE1628}
+.bar.hl .bl,.bar.hl .bv{color:#CE1628;font-weight:700}
+
+/* trích dẫn */
+.quote{border-left:8px solid #F3C108;padding:12px 0 12px 48px}
+.quote .qt{font-size:42px;font-style:italic;line-height:1.4;color:#0F2240}
+.quote .qs{font-size:28px;color:#6B7280;margin-top:18px}
+
+/* tài liệu tham khảo */
+.refs{margin:0;padding-left:64px;display:flex;flex-direction:column;gap:18px}
+.refs li{font-size:28px;line-height:1.4}
+.refs li::marker{color:#CE1628;font-weight:700}

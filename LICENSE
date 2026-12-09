@@ -25,6 +25,8 @@ Phạm vi giấy phép / Scope
 
 - Giấy phép MIT ở trên áp dụng cho mã nguồn trong thư mục html/ (theme.css,
   build.py, slides.html) và README.
+- Font Latin Modern Sans trong html/fonts/ giữ giấy phép GUST Font License
+  (html/fonts/GUST-FONT-LICENSE.TXT).
 - Logo Đại học Bách khoa Hà Nội (hust_logo.png, hust_logo_full.png) thuộc về
   Đại học Bách khoa Hà Nội, KHÔNG nằm trong giấy phép MIT. Đây là template
   không chính thức, không do nhà trường phát hành.

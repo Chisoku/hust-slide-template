@@ -9,9 +9,11 @@ Template slide theo màu nhận diện Đại học Bách khoa Hà Nội (đỏ 
 
 | Bìa | Thẻ | Sơ đồ cây |
 |---|---|---|
-| ![Bìa](preview/html-1.png) | ![Thẻ](preview/html-5.png) | ![Sơ đồ cây](preview/html-9.png) |
-| **Chữ và ô nhấn** | **Luồng xử lý** | **Bảng kết quả** |
-| ![Chữ](preview/html-4.png) | ![Pipeline](preview/html-7.png) | ![Bảng](preview/html-8.png) |
+| ![Bìa](preview/html-cover.png) | ![Thẻ](preview/html-cards.png) | ![Sơ đồ cây](preview/html-tree.png) |
+| **Khối định nghĩa, lưu ý, ví dụ** | **Công thức** | **Biểu đồ cột** |
+| ![Khối](preview/html-blocks.png) | ![Công thức](preview/html-formula.png) | ![Biểu đồ cột](preview/html-bars.png) |
+| **So sánh ưu, nhược** | **Mã nguồn** | **Bảng kết quả** |
+| ![So sánh](preview/html-compare.png) | ![Mã nguồn](preview/html-code.png) | ![Bảng](preview/html-table.png) |
 
 ## Bản HTML
 
@@ -31,11 +33,11 @@ Ba file cần sửa:
 | `slides.html` | Nội dung. Mỗi `<section>` là một slide 1920×1080 px |
 | `img/` | Đặt ảnh dùng trong slide |
 
-`build.py` tự gắn footer và số trang cho mọi slide, trừ slide có `class="cover"`. Không tìm thấy trình duyệt thì đặt biến môi trường `CHROME` trỏ tới file chạy của Chrome. Font Source Sans 3 tải từ Google Fonts, nên lúc build cần mạng.
+`build.py` tự gắn footer và số trang cho mọi slide, trừ slide có `class="cover"`. Không tìm thấy trình duyệt thì đặt biến môi trường `CHROME` trỏ tới file chạy của Chrome. Font là Latin Modern Sans (font mặc định của LaTeX Beamer), đóng kèm trong `html/fonts/`, nên build không cần mạng. Riêng slide có công thức thì `build.py` nạp thêm KaTeX từ CDN, lúc đó cần mạng.
 
 ### Các kiểu slide có sẵn
 
-`slides.html` có 11 slide mẫu. Chép slide cần dùng, xoá slide không dùng.
+`slides.html` có 19 slide mẫu. Chép slide cần dùng, xoá slide không dùng.
 
 | Kiểu | Lớp CSS |
 |---|---|
@@ -43,6 +45,15 @@ Ba file cần sửa:
 | Chuyển phần (nền đỏ) | `section.maroon` (`.part`, `h1`, `.rule.light`, `.sub`) |
 | Tiêu đề slide | `.band > h2` |
 | Chữ | `.lead`, `.body`, `.small`, `.figcap`, ô nhấn `.callout` |
+| Gạch đầu dòng | `ul.bullets` (lồng `ul` cho ý con) |
+| Nhãn trong dòng | `span.chip` (`.gray`, `.gold`, `.ghost`) |
+| Khối kiểu Beamer | `.block` (định nghĩa), `.block.alert` (lưu ý), `.block.example` (ví dụ), mỗi khối gồm `.bh` + `.bb` |
+| So sánh ưu, nhược | `.grid2` > `.card` với `ul.ok` (✓) và `ul.no` (✗) |
+| Công thức | `$$...$$` trong `div.formula`, `\(...\)` trong dòng (cú pháp LaTeX, render bằng KaTeX) |
+| Mã nguồn | `pre.code`, tô màu bằng `span.k` (từ khoá), `.s` (chuỗi, số), `.c` (chú thích); trong dòng dùng `<code>` |
+| Biểu đồ cột | `.bars > .bar` (`.bl` nhãn, `.bt > .bf` cột với `style="width:..%"`, `.bv` giá trị; `.bar.hl` để nhấn) |
+| Trích dẫn | `.quote > .qt + .qs` |
+| Tài liệu tham khảo | `ol.refs` |
 | Danh sách đánh số | `.olist > .orow > .dot + .otext` |
 | Thẻ | `.cards` / `.grid2` / `.grid3` > `.card` (`.hl` để nhấn, `.num` cho số lớn, `.tag`) |
 | Hình + chữ | `.split` > `img.fig` + `.col` |
@@ -65,12 +76,6 @@ xelatex main.tex && xelatex main.tex
 ```
 
 Trên Overleaf: tải cả thư mục `beamer/` lên, chọn Menu → Compiler → XeLaTeX. Thông tin chung (tên đề tài, footer) sửa ở đầu `main.tex`, mục "SỬA Ở ĐÂY". `main.pdf` là bản biên dịch mẫu.
-
-## Giấy phép
-
-- Mã nguồn bản HTML: [MIT](LICENSE).
-- Logo trường (`hust_logo*.png`) thuộc về Đại học Bách khoa Hà Nội, không nằm trong giấy phép MIT.
-- Ảnh nền bìa `hust_bg.png` và thiết kế trang bìa bản Beamer dựa trên *Beamer Theme HUST* của Nguyễn Đức Hùng (Overleaf), giấy phép [LPPL 1.3c](https://www.latex-project.org/lppl/lppl-1-3c/). Thư mục `beamer/` giữ giấy phép này.
 
 ---
 
