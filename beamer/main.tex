@@ -1,0 +1,164 @@
+% Template slide HUST (beamer, 16:9).
+% Biên dịch bằng XeLaTeX, chạy 2 lần: xelatex main.tex  (Overleaf: Menu > Compiler > XeLaTeX)
+% Cần cùng thư mục: beamerthemeHUST.sty, hust_bg.png, hust_logo_full.png, hust_logo.png
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[no-math]{fontspec}
+\usetheme{HUST}
+
+% ---------- SỬA Ở ĐÂY: thông tin chung ----------
+\HUSTfootleft{Tên nhóm \textperiodcentered{} Mã đề tài}                         % ô đỏ ở footer
+\HUSTfootcenter{ĐẠI HỌC BÁCH KHOA HÀ NỘI \textperiodcentered{} Tên đề tài}     % ô xám ở footer
+\title{Tên đề tài}
+\author{Tên nhóm}
+\hypersetup{pdftitle={Tên đề tài},pdfauthor={Tên nhóm}}
+
+% ---------- Màu phụ (tùy chọn, dùng khi cần phân biệt nhiều nhóm nội dung) ----------
+\definecolor{hteal}{HTML}{0F766E}       % xanh ngọc
+\definecolor{hamberline}{HTML}{B45309}  % cam nâu
+\definecolor{hgreen}{HTML}{15803D}      % xanh lá
+\definecolor{hcode}{HTML}{1D4ED8}       % xanh dương: từ khóa trong mã nguồn
+
+\setbeamertemplate{enumerate items}[default]
+\setbeamercolor{enumerate item}{fg=hustred}
+
+\begin{document}
+
+% ============================== Trang bìa ==============================
+{\setbeamertemplate{background}{\HUSTtitlebg}
+\begin{frame}[plain]
+\HUSTtitledecor
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0] at ($(current page.north west)+(17bp,-75bp)$) {\parbox[t]{330bp}{\raggedright
+  {\color{hustred}\bfseries\fontsize{8}{10}\selectfont LOẠI BÁO CÁO (VÍ DỤ: BÁO CÁO TIẾN ĐỘ)}\\[3bp]
+  {\color{hustred}\bfseries\fontsize{20.7}{24}\selectfont Tên đề tài}\\[2bp]
+  {\color{hustred}\bfseries\fontsize{14.3}{18}\selectfont Phụ đề dòng 1\\phụ đề dòng 2}\\[10bp]
+  {\bfseries\fontsize{12}{14}\selectfont Tên nhóm\\Mã đề tài}\\[3bp]
+  {\fontsize{9}{11}\selectfont Học phần, giảng viên, ngày báo cáo}}};
+\end{tikzpicture}
+\end{frame}}
+
+% ============================== 1. Slide chữ ==============================
+% Cách đơn giản nhất: frame thường với itemize / enumerate.
+\begin{frame}{1. Slide chữ: gạch đầu dòng}
+\begin{itemize}
+  \item Ý chính thứ nhất, viết gọn trong một dòng.
+  \item Ý chính thứ hai, có \textbf{chữ đậm} và {\color{hustred}chữ đỏ} để nhấn.
+  \begin{itemize}
+    \item Ý con: số liệu hoặc ví dụ minh họa.
+  \end{itemize}
+  \item Công thức trong dòng: $MC(t_a, t_b) = Cov(t_a) \mathbin{\triangle} Cov(t_b)$.
+\end{itemize}
+\end{frame}
+
+% ============================== 2. Các thành phần vẽ sẵn ==============================
+% slidebody: nội dung bên trong được đặt chính giữa vùng thân slide.
+% tikzpicture[D]: đơn vị tọa độ là bp. Vùng thân rộng khoảng 425 x 200 bp,
+% nên x nằm trong [-212, 212] và y nằm trong [-100, 100].
+\begin{frame}{2. Các thành phần vẽ sẵn}
+\begin{slidebody}
+\begin{tikzpicture}[D]
+  % Hàng 1: bốn kiểu hộp
+  \node[head,anchor=west] at (-205,84) {HỘP};
+  \node[box,minimum width=96bp]  at (-157,60) {\textbf{box}\\{\fN\color{hmuted}hộp trắng}};
+  \node[soft,minimum width=96bp] at (-52,60)  {\textbf{soft}\\{\fN\color{hmuted}nền xám nhạt}};
+  \node[hot,minimum width=96bp]  at (52,60)   {\textbf{hot}\\{\fN\color{hmuted}nền đỏ nhạt, để nhấn}};
+  \node[box,draw=hustred,minimum width=96bp] at (157,60) {\textbf{box,draw=hustred}\\{\fN\color{hmuted}đổi màu viền}};
+  % Hàng 2: bốn kiểu nhãn
+  \node[head,anchor=west] at (-205,34) {NHÃN};
+  \node[chip,minimum width=96bp]      at (-157,16) {chip};
+  \node[chipink,minimum width=96bp]   at (-52,16)  {chipink};
+  \node[chipgray,minimum width=96bp]  at (52,16)   {chipgray};
+  \node[chipghost,minimum width=96bp] at (157,16)  {chipghost};
+  % Hàng 3: mũi tên, chú thích, cỡ chữ
+  \node[head,anchor=west] at (-205,-8) {MŨI TÊN, CỠ CHỮ};
+  \node[box,minimum width=60bp] (a) at (-175,-32) {A};
+  \node[box,minimum width=60bp] (b) at (-55,-32) {B};
+  \draw[arr] (a) -- node[lab,above] {arr + lab} (b);
+  \node[anchor=west,align=flush left,inner sep=0,text=hink] at (0,-32)
+    {{\fB \texttt{\textbackslash fB}: chữ thường}\quad{\fH \texttt{\textbackslash fH}: nhãn đầu hộp}\quad{\fN \texttt{\textbackslash fN}: chú thích}\\[3bp]
+     {\fF \texttt{\textbackslash fF}: công thức $a \mathbin{\triangle} b$}\quad{\fC \textbackslash fC: SELECT \textcolor{hcode}{count}(*)}\quad\cit{[\textbackslash cit: trích dẫn]}};
+  % Hàng 4: thanh kết luận
+  \node[takeaway,text width=400bp] at (0,-76)
+    {\textbf{takeaway:} thanh kết luận ở cuối slide, mỗi slide một câu. \tri\ là dấu \texttt{\textbackslash tri}.};
+\end{tikzpicture}
+\end{slidebody}
+\end{frame}
+
+% ============================== 3. Sơ đồ luồng ==============================
+\begin{frame}{3. Sơ đồ luồng}
+\begin{slidebody}
+\begin{tikzpicture}[D]
+  \foreach \i/\x/\c in {
+     1/-159/{\textbf{Bước 1}\\Thu thập\\dữ liệu},
+     2/-53/{\textbf{Bước 2}\\Tiền xử lý\\\cit{[Tác giả '20]}},
+     3/53/{\textbf{Bước 3}\\Huấn luyện\\mô hình}}{
+    \node[box,minimum width=90bp,minimum height=44bp] (s\i) at (\x,40) {\c};
+  }
+  \node[hot,minimum width=90bp,minimum height=44bp] (s4) at (159,40) {\textbf{Bước 4}\\Kết quả\\chính};
+  \foreach \a/\b in {1/2,2/3,3/4} \draw[arr] (s\a) -- (s\b);
+  % Nhánh rẽ bên dưới
+  \node[soft,minimum width=120bp] (v) at (53,-20) {\textbf{Kiểm định}\\{\fN\color{hmuted}lặp lại nếu chưa đạt}};
+  \draw[arr] (s3) -- (v);
+  \draw[arr,draw=hustred,dashed] (v.west) -| node[lab,pos=0.25,below] {chưa đạt} (s2.south);
+  \node[takeaway,text width=400bp] at (0,-72)
+    {\textbf{Ý chính:} một câu tóm tắt điều người nghe cần nhớ từ sơ đồ này.};
+\end{tikzpicture}
+\end{slidebody}
+\end{frame}
+
+% ============================== 4. Thẻ nhiều cột ==============================
+\begin{frame}{4. Thẻ nội dung nhiều cột}
+\begin{slidebody}
+\begin{tikzpicture}[D]
+  \foreach \i/\x/\col/\h/\c in {
+     1/-142/hustink/{1. VẤN ĐỀ}/{\tri\ \textbf{Bối cảnh:}\\Mô tả ngắn vấn đề.\\[3bp]\tri\ \textbf{Hạn chế:}\\Điều các nghiên cứu trước chưa làm.},
+     2/0/hteal/{2. PHƯƠNG PHÁP}/{\tri\ \textbf{Dữ liệu:}\\Nguồn và quy mô.\\[3bp]\tri\ \textbf{Cách đo:}\\Chỉ số, phép kiểm định.},
+     3/142/hamberline/{3. KẾT QUẢ}/{\tri\ \textbf{Số liệu chính:}\\Một hoặc hai con số.\\[3bp]\tri\ \textbf{Ý nghĩa:}\\Kết luận rút ra.}}{
+    \node[chip,fill=\col,minimum width=130bp,text height=7.5bp,text depth=2bp] (h\i) at (\x,64) {\h};
+    \node[box,draw=\col!40,anchor=north,text width=120bp,align=flush left,minimum height=96bp] at (\x,53) {\c};
+  }
+  \foreach \a/\b in {1/2,2/3} \draw[arr,draw=hustgray!80,line width=1.2bp] (h\a) -- (h\b);
+  \node[takeaway,text width=400bp] at (0,-72)
+    {\textbf{Ý chính:} đổi số cột bằng cách thêm hoặc bớt dòng trong \texttt{\textbackslash foreach} và chỉnh tọa độ $x$.};
+\end{tikzpicture}
+\end{slidebody}
+\end{frame}
+
+% ============================== 5. Hình ảnh và bảng ==============================
+\begin{frame}{5. Hình ảnh và bảng}
+\begin{slidebody}
+\begin{minipage}{410bp}\fB\color{hink}
+\begin{minipage}[c]{150bp}\centering
+  \includegraphics[width=64bp]{hust_logo.png}\\[5bp]
+  {\fN\color{hmuted}Hình 1. Thay bằng ảnh của bạn\\(\texttt{\textbackslash includegraphics}).}
+\end{minipage}\hfill
+\begin{minipage}[c]{240bp}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}lrr@{}}
+    \hline
+    \textbf{Phương pháp} & \textbf{Chỉ số A} & \textbf{Chỉ số B} \\
+    \hline
+    Cơ sở (baseline) & 0.00 & 0.00 \\
+    Phương pháp 1    & 0.00 & 0.00 \\
+    {\color{hustred}\textbf{Đề xuất}} & {\color{hustred}\textbf{0.00}} & {\color{hustred}\textbf{0.00}} \\
+    \hline
+  \end{tabular}\\[5bp]
+  {\fN\color{hmuted}Bảng 1. Thay số liệu của bạn vào đây.}
+\end{minipage}
+\end{minipage}
+\end{slidebody}
+\end{frame}
+
+% ============================== Tài liệu tham khảo ==============================
+\begin{frame}{Tài liệu tham khảo}
+\begin{slidebody}
+\begin{minipage}{410bp}\fB\color{hink}
+\begin{enumerate}\setlength{\itemsep}{3bp}
+  \item \textbf{Tác giả A, \& Tác giả B. (Năm).} Tên bài báo. \textit{Tên hội nghị hoặc tạp chí}, số trang.
+  \item \textbf{Tác giả C, et al. (Năm).} Tên bài báo. \textit{Tên hội nghị hoặc tạp chí}.
+\end{enumerate}
+\end{minipage}
+\end{slidebody}
+\end{frame}
+
+\end{document}

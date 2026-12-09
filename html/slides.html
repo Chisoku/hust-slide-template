@@ -1,0 +1,145 @@
+<!--
+  Mỗi slide là một <section>. Khung slide 1920 x 1080 px.
+  Slide thường: <div class="band"><h2>Tiêu đề</h2></div> rồi nội dung. Footer và số trang do build.py tự gắn.
+  Slide bìa / cảm ơn: class="cover". Slide chuyển phần: class="maroon".
+  <aside> là lời nói (ghi chú người trình bày), không hiện khi in.
+  Xoá slide mẫu nào không dùng; chép slide mẫu nào cần thêm.
+-->
+
+<section class="cover">
+<img class="logo-full" src="img/hust_logo_full.png" alt="Logo Đại học Bách khoa Hà Nội">
+<div class="tblock">
+<p class="kind">LOẠI BÁO CÁO · TÊN HỌC PHẦN</p>
+<h1>Tên đề tài, viết ngắn gọn trong hai dòng</h1>
+<p class="en">Tên tiếng Anh hoặc phụ đề<br>Tác giả · Hội nghị · Năm</p>
+<p class="who">Họ và tên · MSSV</p>
+<p class="info">Giảng viên hướng dẫn: ...<br>Hà Nội, tháng ... năm ...</p>
+</div>
+<p class="motto">ONE LOVE. ONE FUTURE</p>
+<aside>Slide bìa: sửa các dòng chữ. Ảnh nền là img/hust_bg.png.</aside>
+</section>
+
+<section>
+<div class="band"><h2>Nội dung</h2></div>
+<div class="olist">
+<div class="orow"><div class="dot"><p>1</p></div><p class="otext">Bài toán và động cơ</p></div>
+<div class="orow"><div class="dot"><p>2</p></div><p class="otext">Phương pháp đề xuất</p></div>
+<div class="orow"><div class="dot"><p>3</p></div><p class="otext">Thực nghiệm và kết quả</p></div>
+<div class="orow"><div class="dot"><p>4</p></div><p class="otext">Kết luận và hướng phát triển</p></div>
+</div>
+<aside>Danh sách đánh số: .olist > .orow > .dot + .otext.</aside>
+</section>
+
+<section class="maroon">
+<p class="part">PHẦN 1</p>
+<h1>Câu hỏi chính của phần này, viết thành một câu</h1>
+<div class="rule light"></div>
+<p class="sub">Một câu dẫn ngắn giải thích vì sao câu hỏi này quan trọng.</p>
+<aside>Slide chuyển phần: nền đỏ, chữ trắng.</aside>
+</section>
+
+<section>
+<div class="band"><h2>Slide chữ: dẫn, thân bài, ô nhấn</h2></div>
+<p class="lead">Câu dẫn (.lead): ý chính của slide, cỡ chữ lớn nhất.</p>
+<p class="body">Thân bài (.body): giải thích thêm, có <b>chữ đậm</b> để nhấn. Mỗi slide nên chỉ có một ý chính.</p>
+<p class="small">Chữ nhỏ (.small): ghi chú, nguồn số liệu.</p>
+<div class="callout"><p>Ô nhấn (.callout): kết luận của slide, viền đỏ bên trái.</p></div>
+<aside>Các lớp chữ: .lead, .body, .small, .figcap, và ô nhấn .callout.</aside>
+</section>
+
+<section>
+<div class="band"><h2>Thẻ (cards)</h2></div>
+<div class="cards">
+<div class="card"><h3>Thẻ thường</h3><p>Nội dung ngắn, hai đến ba dòng.</p><p class="tag">Nhãn phụ (.tag)</p></div>
+<div class="card hl"><h3 style="color:#fff">Thẻ nhấn (.hl)</h3><p>Nền đỏ, dùng cho lựa chọn chính.</p><p class="tag">→ Lựa chọn của em</p></div>
+<div class="card"><p class="num">42%</p><p>Thẻ số liệu: dùng .num cho con số lớn.</p></div>
+</div>
+<div class="callout"><p>Có thể thay .cards bằng .grid2 (lưới 2 cột) hoặc .grid3 (lưới 3 cột).</p></div>
+<aside>.cards xếp thẻ thành một hàng, các thẻ rộng bằng nhau.</aside>
+</section>
+
+<section>
+<div class="band"><h2>Hình bên trái, chữ bên phải</h2></div>
+<div class="split">
+<svg width="960" height="420" viewBox="0 0 960 420"><rect x="2" y="2" width="956" height="416" rx="16" fill="#F3F4F6" stroke="#CBD2DA" stroke-width="3" stroke-dasharray="12 10"/><text x="480" y="220" font-size="36" fill="#6B7280" text-anchor="middle" font-family="'Source Sans 3',sans-serif">Thay bằng &lt;img class="fig" src="img/hinh.png"&gt;</text></svg>
+<div class="col">
+<p class="body"><b>Trái</b>: hình minh hoạ hoặc biểu đồ.</p>
+<p class="body"><b>Phải</b>: hai đến ba câu giải thích.</p>
+<div class="callout"><p>Kết luận rút ra từ hình.</p></div>
+</div>
+</div>
+<p class="figcap">Hình 1: chú thích hình (.figcap).</p>
+<aside>.split chia hai cột; .fig là ảnh rộng 960 px. Đặt ảnh vào thư mục img/.</aside>
+</section>
+
+<section>
+<div class="band"><h2>Luồng xử lý (pipeline)</h2></div>
+<p class="lead">Các bước nối bằng mũi tên:</p>
+<div class="pipe">
+<div class="pbox"><h3>Bước 1</h3><p>Thu thập dữ liệu</p></div>
+<div class="parrow"></div>
+<div class="pbox"><h3>Bước 2</h3><p>Tiền xử lý</p></div>
+<div class="parrow"></div>
+<div class="pbox"><h3>Bước 3</h3><p>Huấn luyện mô hình</p></div>
+<div class="parrow"></div>
+<div class="pbox last"><h3>Kết quả</h3><p>Ô cuối dùng .last</p></div>
+</div>
+<aside>.pipe > .pbox, nối bằng .parrow.</aside>
+</section>
+
+<section>
+<div class="band"><h2>Bảng kết quả</h2></div>
+<table>
+<tr><th>Mô hình</th><th>Recall@20</th><th>NDCG@20</th></tr>
+<tr><td>Baseline A</td><td>0.0849</td><td>0.0812</td></tr>
+<tr><td>Baseline B</td><td>0.1057</td><td>0.0985</td></tr>
+<tr class="hl"><td>Phương pháp đề xuất</td><td>0.1221</td><td>0.1144</td></tr>
+</table>
+<p class="small">Hàng nhấn dùng &lt;tr class="hl"&gt;. Bảng nhiều chữ dùng &lt;table class="sm"&gt;.</p>
+<aside>Bảng: dòng tiêu đề nền đỏ, hàng .hl để nhấn kết quả chính.</aside>
+</section>
+
+<section>
+<div class="band"><h2>Sơ đồ cây: từ tổng quan đến lựa chọn</h2></div>
+<svg width="1620" height="700" viewBox="0 0 1620 700" font-family="'Source Sans 3','Segoe UI',Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B7280"/></marker></defs>
+<rect x="470" y="10" width="680" height="90" rx="14" fill="#F3F4F6"/>
+<text x="810" y="68" font-size="40" font-weight="700" fill="#1F2937" text-anchor="middle">Chủ đề lớn</text>
+<g stroke="#9CA3AF" stroke-width="3" fill="none"><path d="M810 100 L285 220"/><path d="M810 100 L635 220"/><path d="M810 100 L985 220"/><path d="M810 100 L1335 220"/></g>
+<g font-size="32" font-weight="700" text-anchor="middle">
+<rect x="160" y="220" width="250" height="100" rx="14" fill="#fff" stroke="#CBD2DA" stroke-width="3"/><text x="285" y="281" fill="#CE1628">Hướng 1</text>
+<rect x="510" y="220" width="250" height="100" rx="14" fill="#CE1628"/><text x="635" y="281" fill="#fff">Hướng 2</text>
+<rect x="860" y="220" width="250" height="100" rx="14" fill="#fff" stroke="#CBD2DA" stroke-width="3"/><text x="985" y="281" fill="#CE1628">Hướng 3</text>
+<rect x="1210" y="220" width="250" height="100" rx="14" fill="#fff" stroke="#CBD2DA" stroke-width="3"/><text x="1335" y="281" fill="#CE1628">Hướng 4</text>
+</g>
+<path d="M635 320 L635 452" stroke="#CE1628" stroke-width="5" marker-end="url(#ah)"/>
+<text x="657" y="395" font-size="26" fill="#475569">hướng được chọn</text>
+<rect x="160" y="465" width="1300" height="170" rx="16" fill="#CE1628"/>
+<text x="200" y="512" font-size="24" fill="#F0B9BE" font-weight="700" letter-spacing="2">ĐỀ TÀI / BÀI BÁO TƯƠNG ỨNG</text>
+<text x="200" y="568" font-size="44" fill="#fff" font-weight="700">Tên đề tài</text>
+<text x="200" y="613" font-size="27" fill="#fff" font-style="italic">Mô tả ngắn hoặc tên tiếng Anh</text>
+</svg>
+<aside>Sơ đồ vẽ bằng SVG, đơn vị là px của slide. Sửa toạ độ, chữ trong các thẻ rect và text.</aside>
+</section>
+
+<section>
+<div class="band"><h2>Kế hoạch (dòng thời gian)</h2></div>
+<div class="tl">
+<div class="trow"><p class="twhen">Tuần 1</p><p class="twhat"><b>Đọc tài liệu</b>: nắm bài toán và các hướng liên quan.</p></div>
+<div class="trow"><p class="twhen">Tuần 2</p><p class="twhat"><b>Cài đặt</b>: chạy lại kết quả gốc.</p></div>
+<div class="trow"><p class="twhen">Tuần 3</p><p class="twhat"><b>Thực nghiệm</b>: thử ý tưởng mới.</p></div>
+<div class="trow"><p class="twhen">Tuần 4</p><p class="twhat"><b>Viết báo cáo</b> và chuẩn bị trình bày.</p></div>
+</div>
+<aside>Dòng thời gian: .tl > .trow > .twhen + .twhat.</aside>
+</section>
+
+<section class="cover">
+<img class="logo-full" src="img/hust_logo_full.png" alt="Logo Đại học Bách khoa Hà Nội">
+<div class="tblock" style="top:380px">
+<h1 class="thanks">Cảm ơn quý Thầy Cô<br>đã lắng nghe!</h1>
+<p class="qa">Hỏi &amp; Đáp</p>
+<p class="ref">Tài liệu tham khảo chính: Tác giả, “Tên bài báo”, Hội nghị, Năm.</p>
+</div>
+<p class="motto">ONE LOVE. ONE FUTURE</p>
+<aside>Slide cảm ơn dùng lại nền bìa.</aside>
+</section>
