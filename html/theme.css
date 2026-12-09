@@ -36,23 +36,31 @@ section p,section h1,section h2,section h3{margin:0}
 .dot{width:72px;height:72px;border-radius:36px;background:#CE1628;display:flex;align-items:center;justify-content:center;flex:none}
 .dot p{font-size:36px;font-weight:700;color:#FFFFFF}
 .otext{font-size:40px;line-height:1.3}
-table{border-collapse:collapse;width:100%}
-th{background:#CE1628;color:#FFFFFF;font-size:32px;font-weight:600;padding:14px 28px;text-align:left}
-td{font-size:32px;padding:14px 28px;border-bottom:2px solid #CBD2DA}
-tr.hl td{background:#FCEDEE;font-weight:700;color:#CE1628}
+/* bảng kiểu booktabs: 3 đường kẻ xanh đậm, sọc xám nhạt, không tô header */
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;border-top:3px solid #0F2240;border-bottom:3px solid #0F2240}
+th{background:none;color:#0F2240;font-size:30px;font-weight:700;padding:16px 28px;text-align:left;border-bottom:2px solid #0F2240}
+td{font-size:32px;padding:14px 28px;border-bottom:none}
+tr:nth-child(odd){background:#F6F7F9}  /* tô nền cả hàng để không lộ đường nối giữa các ô khi in */
+tr.hl{background:#FDF3F4}
+tr.hl td{color:#CE1628;font-weight:700}
+tr.hl td:first-child{border-left:6px solid #CE1628;padding-left:22px}
+table.num th:not(:first-child),table.num td:not(:first-child){text-align:center}
 table.res{flex:1;width:auto}
 .split{display:flex;gap:56px;align-items:center}
 .col{flex:1;display:flex;flex-direction:column;gap:28px}
 .fig{width:960px;height:378px;object-fit:contain;background:#FFFFFF;flex:none}
 .wide{width:1600px;height:239px;object-fit:contain;background:#FFFFFF}
 .wide2{width:1500px;height:505px;object-fit:contain;background:#FFFFFF;align-self:center}
-.pipe{display:flex;align-items:center;gap:20px}
-.pbox{flex:1;background:#FFFFFF;border:3px solid #CE1628;border-radius:16px;padding:28px 16px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.pbox h3{font-size:38px;font-weight:700;color:#CE1628;text-align:center}
-.pbox p{font-size:26px;color:#475569;text-align:center;line-height:1.3}
-.pbox.last{background:#FCEDEE}
+/* luồng xử lý kiểu chevron: các khối mũi tên nối đuôi, .parrow (nếu có) tự ẩn */
+.pipe{display:flex;align-items:stretch;gap:0;filter:drop-shadow(0 4px 8px rgba(15,34,64,.22))}
+.pbox{flex:1;background:#E3E8EF;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 50%,calc(100% - 40px) 100%,0 100%,40px 50%);margin-left:-14px;padding:30px 52px 30px 68px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
+.pbox:first-child{clip-path:polygon(0 0,calc(100% - 40px) 0,100% 50%,calc(100% - 40px) 100%,0 100%);margin-left:0;padding-left:36px}
+.pbox h3{font-size:36px;font-weight:700;color:#0F2240;text-align:center}
+.pbox p{font-size:25px;color:#475569;text-align:center;line-height:1.3}
+.pbox.last{background:#F8D9DD}
+.pbox.last h3{color:#CE1628}
 .pbox.last p{color:#1F2937}
-.parrow{width:44px;height:36px;flex:none}
+.parrow{display:none}
 section.cover{background:#F7F3EF;padding:120px 160px;align-items:center;justify-content:center;gap:28px}
 .logo{position:absolute;left:96px;top:64px;width:132px;height:132px;border:3px dashed #6B7280;border-radius:12px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .logo p{font-size:24px;color:#CE1628}
@@ -103,7 +111,6 @@ section.cover{background:#fff url(img/hust_bg.png) no-repeat 0 0/1920px 1080px;p
 html,body{margin:0;padding:0;background:#fff}
 section{width:1920px;height:1080px;overflow:hidden;page-break-after:always;break-after:page}
 aside{display:none}
-.parrow{background:#6B7280;clip-path:polygon(0 32%,55% 32%,55% 0,100% 50%,55% 100%,55% 68%,0 68%)}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
 .grid3 .card{padding:30px 32px;gap:12px}
 .grid3 .card h3{font-size:36px}

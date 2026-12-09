@@ -57,8 +57,8 @@ Ba file cần sửa:
 | Danh sách đánh số | `.olist > .orow > .dot + .otext` |
 | Thẻ | `.cards` / `.grid2` / `.grid3` > `.card` (`.hl` để nhấn: nền hồng nhạt, viền đỏ, chữ tối; `.num` cho số lớn; `.tag`) |
 | Hình + chữ | `.split` > `img.fig` + `.col` |
-| Luồng xử lý | `.pipe > .pbox` nối bằng `.parrow` (`.pbox.last` cho ô cuối, nền hồng nhạt) |
-| Bảng | `table`, hàng nhấn `tr.hl`, bảng nhiều chữ `table.sm` |
+| Luồng xử lý | `.pipe > .pbox`: các khối hình mũi tên (chevron) nối đuôi nhau; `.pbox.last` cho bước cuối, nền hồng nhạt |
+| Bảng | `table` kiểu booktabs (3 đường kẻ, sọc xám nhạt); `table.num` căn giữa cột số; hàng nhấn `tr.hl` (chữ đỏ, vạch đỏ bên trái); bảng nhiều chữ `table.sm` |
 | Dòng thời gian | `.tl > .trow > .twhen + .twhat` |
 | Sơ đồ | `<svg>` trực tiếp trong slide, đơn vị là px của slide. Slide mẫu "Sơ đồ cây": gốc → 4 nhánh nối vuông góc, nhánh được chọn có nhãn ĐƯỢC CHỌN và đường đi tô đỏ xuống ô kết quả |
 

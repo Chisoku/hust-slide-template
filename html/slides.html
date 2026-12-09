@@ -74,28 +74,25 @@
 
 <section>
 <div class="band"><h2>Luồng xử lý (pipeline)</h2></div>
-<p class="lead">Các bước nối bằng mũi tên:</p>
+<p class="lead">Các bước nối đuôi nhau:</p>
 <div class="pipe">
 <div class="pbox"><h3>Bước 1</h3><p>Thu thập dữ liệu</p></div>
-<div class="parrow"></div>
 <div class="pbox"><h3>Bước 2</h3><p>Tiền xử lý</p></div>
-<div class="parrow"></div>
 <div class="pbox"><h3>Bước 3</h3><p>Huấn luyện mô hình</p></div>
-<div class="parrow"></div>
 <div class="pbox last"><h3>Kết quả</h3><p>Ô cuối dùng .last</p></div>
 </div>
-<aside>.pipe > .pbox, nối bằng .parrow.</aside>
+<aside>.pipe > .pbox: mỗi bước là một khối hình mũi tên, bước cuối dùng .pbox.last.</aside>
 </section>
 
 <section>
 <div class="band"><h2>Bảng kết quả</h2></div>
-<table>
+<table class="num">
 <tr><th>Mô hình</th><th>Recall@20</th><th>NDCG@20</th></tr>
 <tr><td>Baseline A</td><td>0.0849</td><td>0.0812</td></tr>
 <tr><td>Baseline B</td><td>0.1057</td><td>0.0985</td></tr>
 <tr class="hl"><td>Phương pháp đề xuất</td><td>0.1221</td><td>0.1144</td></tr>
 </table>
-<p class="small">Hàng nhấn dùng &lt;tr class="hl"&gt;. Bảng nhiều chữ dùng &lt;table class="sm"&gt;.</p>
+<p class="small">Bảng số liệu: &lt;table class="num"&gt; (căn giữa cột số). Hàng nhấn: &lt;tr class="hl"&gt;. Bảng nhiều chữ: &lt;table class="sm"&gt;.</p>
 <aside>Bảng: dòng tiêu đề nền đỏ, hàng .hl để nhấn kết quả chính.</aside>
 </section>
 
